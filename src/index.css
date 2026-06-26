@@ -1,28 +1,54 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
+    min-width: 320px;
+    min-height: 100vh;
 
-  background: #0f172a;
-  color: white;
+    font-family: "Inter", sans-serif;
 
-  font-family: Inter, sans-serif;
+    @apply bg-white text-slate-900 transition-colors duration-300;
+}
+
+.dark body {
+    @apply bg-slate-950 text-white;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 * {
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+img {
+    display: block;
+    max-width: 100%;
 }
 
 a {
-  text-decoration: none;
+    color: inherit;
+    text-decoration: none;
 }
 
 button {
-  cursor: pointer;
+    cursor: pointer;
+    font: inherit;
+    border: none;
+    background: transparent;
+}
+
+input,
+textarea,
+select {
+    font: inherit;
 }

@@ -1,12 +1,43 @@
+import Container from "../common/Container";
+import SectionTitle from "../common/SectionTitle";
+
+import ProjectCard from "../project/ProjectCard";
+
+import projects from "../../data/projects";
+
 function Projects() {
+    const featuredProjects = projects.filter(
+        (project) => project.featured
+    );
+
     return (
         <section
             id="projects"
-            className="min-h-screen flex items-center justify-center"
+            className="py-28"
         >
-            <h2 className="text-5xl font-bold">
-                Projects Section
-            </h2>
+            <Container>
+
+                <SectionTitle
+                    title="Projects"
+                    subtitle="Some of my featured projects."
+                />
+
+                <div
+                    className="
+                        grid
+                        gap-10
+                        lg:grid-cols-2
+                    "
+                >
+                    {featuredProjects.map((project) => (
+                        <ProjectCard
+                            key={project.id}
+                            project={project}
+                        />
+                    ))}
+                </div>
+
+            </Container>
         </section>
     );
 }
