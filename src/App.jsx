@@ -1,10 +1,20 @@
+import MainLayout from "./layouts/MainLayout";
+
+import About from "./components/sections/About";
+import Contact from "./components/sections/Contact";
+import Hero from "./components/sections/Hero";
+import Projects from "./components/sections/Projects";
+import Skills from "./components/sections/Skills";
+
 function App() {
   return (
-    <>
-      <h1 className="text-5xl text-center mt-20">
-        Portfolio
-      </h1>
-    </>
+    <MainLayout>
+      <Hero />
+      <About />
+      <Skills />
+      <Projects />
+      <Contact />
+    </MainLayout>
   );
 }
 
